@@ -1,0 +1,23 @@
+name: Build VicoPay APK
+on: [push, workflow_dispatch]
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Put the files into Android folders
+        run: |
+          mkdir -p app/src/main/java/com/vicopay/live app/src/main/res/drawable-nodpi app/src/main/res/raw
+          cp app-build.gradle app/build.gradle
+          cp google-services.json app/
+          cp AndroidManifest.xml app/src/main/
+          cp MainActivity.java CallService.java RingActivity.java app/src/main/java/com/vicopay/live/
+          cp app_icon.png call_design.png app/src/main/res/drawable-nodpi/
+          cp vicopay_ringtone.ogg app/src/main/res/raw/
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "17" }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: "8.7" }
+      - run: gradle assembleDebug --no-daemon
+      - uses: actions/upload-artifact@v4
+        with: { name: VicoPay-apk, path: app/build/outputs/apk/debug/app-debug.apk }
