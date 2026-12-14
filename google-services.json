@@ -1,0 +1,30 @@
+{
+  "project_info": {
+    "project_number": "1043769850241",
+    "firebase_url": "https://victopay-global-default-rtdb.firebaseio.com",
+    "project_id": "victopay-global",
+    "storage_bucket": "victopay-global.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1043769850241:android:4d70523fba1f269a99d080",
+        "android_client_info": {
+          "package_name": "com.vicopay.live"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB3unyq49K5ubMRk3mn1oC1H9f8t4ktAUQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
